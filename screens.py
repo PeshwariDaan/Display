@@ -77,10 +77,11 @@ def today(now,wx,events,nz,phone,empty='Nothing on'):
     s.t(30,136,tm,f); s.t(30+f.getlength(tm)+10,136,ap,font(40,'SemiBold'))
     n,g=s.fit(f'{now:%A} {now.day} {now:%B}',466,42,'Bold'); s.t(34,200,n,g)
     s.d.line([34,226,486,226],fill=MID,width=2)
-    s.im.paste(icon(wx['icon'],140),(26,242))
-    s.t(184,346,f"{wx['temp']}°",font(100,'Bold',True))
-    n,g=s.fit(wx['text'],176,30,'SemiBold'); s.t(316,302,n,g)
-    s.t(316,342,f"High {wx['hi']}°  Low {wx['lo']}°",font(23,'Medium'))
+    s.im.paste(icon(wx['icon'],112),(30,232))
+    f=font(98,'Bold',True); big=f"{wx['temp']}°"; s.t(166,328,big,f)
+    x=max(366,166+f.getlength(big)+20); g=font(27,'Medium')
+    s.t(x,284,f"High {wx['hi']}°",g); s.t(x,322,f"Low {wx['lo']}°",g)
+    n,g=s.fit(wx['text'],452,34,'SemiBold'); s.t(34,380,n,g)
     # right: New Zealand
     s.d.rectangle([520,0,W,399],fill=0); cx=660
     s.t(cx,50,'Rotorua',font(38,'Bold'),fill=255,a='ms'); s.t(cx,82,'Bay of Plenty, NZ',font(24,'Medium'),fill=255,a='ms')
