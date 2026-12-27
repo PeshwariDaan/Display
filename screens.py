@@ -71,7 +71,7 @@ def when(t): return 'All day' if t is None else t.strftime('%I:%M').lstrip('0')+
 
 def today(now,wx,events,nz,phone,empty='Nothing on'):
     wx=wx or NOWX; nz=nz or NOWX
-    """now: UK time with timezone. nz: Wellington weather. phone: list of (count, one, many)."""
+    """now: UK time with timezone. nz: Rotorua weather. phone: list of (count, one, many)."""
     s=Screen(); tm,ap=clock(now); f=font(136,'Bold',True)
     # left: home
     s.t(30,136,tm,f); s.t(30+f.getlength(tm)+10,136,ap,font(40,'SemiBold'))
@@ -81,9 +81,9 @@ def today(now,wx,events,nz,phone,empty='Nothing on'):
     s.t(184,346,f"{wx['temp']}°",font(100,'Bold',True))
     n,g=s.fit(wx['text'],176,30,'SemiBold'); s.t(316,302,n,g)
     s.t(316,342,f"High {wx['hi']}°  Low {wx['lo']}°",font(23,'Medium'))
-    # right: Wellington
+    # right: New Zealand
     s.d.rectangle([520,0,W,399],fill=0); cx=660
-    s.t(cx,50,'Wellington',font(36,'Bold'),fill=255,a='ms'); s.t(cx,82,'New Zealand',font(24,'Medium'),fill=255,a='ms')
+    s.t(cx,50,'Rotorua',font(38,'Bold'),fill=255,a='ms'); s.t(cx,82,'Bay of Plenty, NZ',font(24,'Medium'),fill=255,a='ms')
     n=now.astimezone(ZoneInfo('Pacific/Auckland')); tm,ap=clock(n); f=font(76,'Bold',True); g=font(30,'SemiBold')
     x=cx-(f.getlength(tm)+6+g.getlength(ap))/2
     s.t(x,170,tm,f,fill=255); s.t(x+f.getlength(tm)+6,170,ap,g,fill=255)

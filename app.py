@@ -10,7 +10,7 @@ from flask import Flask, Response, abort, request
 import screens
 
 HOME=ZoneInfo('Europe/London')
-PLACES={'home':(55.83,-4.05),'wellington':(-41.29,174.78)}   # Viewpark; Wellington NZ
+PLACES={'home':(55.83,-4.05),'nz':(-38.14,176.25)}   # Viewpark; Rotorua, Bay of Plenty NZ
 PASSWORD=os.environ.get('DISPLAY_PASSWORD','')
 CALENDAR_URL=os.environ.get('CALENDAR_URL','')
 PHONE_LABELS={'calls':('missed call','missed calls'),'messages':('new message','new messages'),
@@ -81,7 +81,7 @@ def render(view,offset,now):
     if view=='day' and offset:
         d=today+dt.timedelta(offset); return screens.day(d,{1:'Tomorrow',-1:'Yesterday'}.get(offset,f'{d:%A}'),days.get(d),ev(d))
     every=events_on(cal,today); left=[(t,n) for t,n,end in every if end>now or t is None]
-    nz=weather['wellington'].get()
+    nz=weather['nz'].get()
     wx=dict(days.get(today) or screens.NOWX,**home['now']) if home else None
     fresh=time.time()-phone['at']<PHONE_TIMEOUT
     counts=[(phone['counts'][k],*PHONE_LABELS[k]) for k in PHONE_LABELS if phone['counts'].get(k)] if fresh else None

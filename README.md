@@ -1,7 +1,7 @@
 # Mum's Kindle display
 Made by Danielogic.
 
-Draws the sideways Kindle screens: home time and weather (Viewpark), Wellington time and weather,
+Draws the sideways Kindle screens: home time and weather (Viewpark), Rotorua (Bay of Plenty, New Zealand) time and weather,
 a small to-do list from Google Calendar, and phone notification counts.
 
 ## Settings (put these in the hosting service, never in the code)
